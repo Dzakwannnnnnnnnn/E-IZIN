@@ -21,6 +21,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'role',
+        'nisn',
+        'kelas',
+        'nip',
+        'is_verified',
     ];
 
     /**
@@ -43,6 +49,25 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_verified' => 'boolean', // Pastikan ini dibaca sebagai true/false
         ];
+    }
+
+    /**
+     * Fungsi pembantu untuk cek Admin
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function latestIzin()
+    {
+        return $this->hasOne(Izin::class)->latestOfMany();
+    }
+
+    public function getDisplayKelasAttribute(): string
+    {
+        return (string) ($this->kelas ?: ($this->latestIzin?->kelas ?? '-'));
     }
 }

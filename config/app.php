@@ -56,6 +56,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Front Office Mode
+    |--------------------------------------------------------------------------
+    |
+    | Jika aktif, form pengajuan bisa dipakai oleh petugas front office
+    | menggunakan tap kartu pelajar.
+    |
+    */
+    'front_office_mode' => env('FRONT_OFFICE_MODE', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |

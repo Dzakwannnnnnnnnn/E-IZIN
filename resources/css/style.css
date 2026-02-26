@@ -133,8 +133,8 @@ main {
 
 /* State awal: elemen turun sedikit dan transparan */
 .reveal {
-    opacity: 0;
-    transform: translateY(30px);
+    opacity: 1;
+    transform: translateY(0);
     transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     will-change: transform, opacity;
 }
@@ -167,9 +167,9 @@ main {
     z-index: -1;
 }
 .reveal {
-    opacity: 0;
-    transform: translateY(40px) scale(0.98);
-    filter: blur(6px);
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
     transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -259,5 +259,125 @@ main {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* --- LOGIN & REGISTER STYLES --- */
+
+.auth-bg {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ios-bg-gradient);
+    padding: 20px;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(30px) saturate(150%);
+    -webkit-backdrop-filter: blur(30px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 35px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 16px 20px;
+    border-radius: 18px;
+    font-size: 16px;
+    color: var(--ios-text);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.auth-input:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--ios-blue);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.auth-btn {
+    width: 100%;
+    background: var(--ios-blue);
+    color: white;
+    padding: 16px;
+    border-radius: 18px;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: var(--ios-blue-hover);
+    transform: scale(1.01);
+    box-shadow: 0 10px 20px rgba(0, 113, 227, 0.2);
+}
+
+.auth-btn:active {
+    transform: scale(0.98);
+}
+
+/* Link Style */
+.auth-link {
+    color: var(--ios-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.auth-link:hover {
+    opacity: 0.7;
+}
+.ios-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+/* Tambahkan ini di file CSS atau dalam tag <style> */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Mobile login/register tuning */
+@media (max-width: 640px) {
+    .auth-bg {
+        padding: 14px;
+        min-height: calc(100vh - 80px);
+        align-items: flex-start;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px 18px;
+        border-radius: 22px;
+        margin-top: 10px;
+    }
+
+    .auth-input {
+        padding: 14px 16px;
+        border-radius: 14px;
+        font-size: 15px;
+    }
+
+    .auth-btn {
+        padding: 14px;
+        border-radius: 14px;
+        font-size: 15px;
     }
 }

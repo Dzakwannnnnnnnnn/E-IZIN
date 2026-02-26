@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Perizinan - @yield('title')</title>
+  <title>SMK TI Airlangga Samarinda - E-Perizinan - @yield('title')</title>
   @vite(['resources/css/style.css', 'resources/js/script.js'])
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 
   <x-navbar />
 
-  <main class="pt-10">
+  <main class="pt-6 md:pt-10">
     @yield('content')
   </main>
 
